@@ -47,4 +47,43 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-debug.apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/app-debug.ap
+ { 
+  "appId": "com.calculadoradeprazos.app",
+  "appName": "Calculadora de Prazos",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
+{
+  "name": "calculadora-de-prazos",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "cap:init": "cap init \"Calculadora de Prazos\" \"com.calculadoradeprazos.app\" --web-dir dist",
+    "cap:add": "cap add android",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android"
+  }
+}
+# 1. Instalar dependências
+npm install
+
+# 2. Compilar aplicação
+npm run build
+
+# 3. Adicionar plataforma Android e sincronizar
+npx cap add android
+npx cap sync android
+
+# 4. Compilar o APK via linha de comando (se tiver Android SDK configurado)
+cd android
+./gradlew assembleDebug
